@@ -1,6 +1,6 @@
 const format = "ro-survivors-save";
 const version = 1;
-const maxFileBytes = 16 * 1024 * 1024;
+const maxFileBytes = 64 * 1024 * 1024;
 const charactersKey = "ro-survivors.characters.v1";
 const accountKey = "ro-survivors.account.v1";
 const petsKey = "ro-survivors.pets.v1";
@@ -128,7 +128,7 @@ function replaceProgress(storage, previous, data) {
 }
 
 function prepareDownload(save, prefix) {
-  const blob = new Blob([JSON.stringify(save, null, 2)], {type: "application/json"});
+  const blob = new Blob([JSON.stringify(save)], {type: "application/json"});
   const url = URL.createObjectURL(blob);
   const date = save.exportedAt.replace(/[:.]/g, "-");
   const link = document.createElement("a");
